@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>更新履歴 — リクエスト管理システム</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Yu Gothic', 'Meiryo', sans-serif; background: #f4f6f9; color: #222; line-height: 1.7; }
+    header { background: #028090; color: #fff; padding: 20px 32px; }
+    header h1 { font-size: 22px; font-weight: bold; }
+    header p { font-size: 13px; opacity: 0.8; margin-top: 4px; }
+    main { max-width: 820px; margin: 32px auto; padding: 0 20px 60px; }
+    .release { background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.1); margin-bottom: 24px; overflow: hidden; }
+    .release-header { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #eee; background: #fafbfc; }
+    .release-date { font-size: 13px; color: #888; white-space: nowrap; }
+    .release-title { font-size: 16px; font-weight: bold; color: #028090; }
+    .release-body { padding: 14px 20px; }
+    .feature-list { list-style: none; }
+    .feature-list li { padding: 5px 0; padding-left: 22px; position: relative; font-size: 14px; }
+    .feature-list li::before { position: absolute; left: 0; }
+    .feature-list li.new::before { content: '✨'; }
+    .feature-list li.fix::before { content: '🔧'; }
+    .feature-list li.improve::before { content: '📈'; }
+    .feature-list li.remove::before { content: '🗑'; }
+    .tag { display: inline-block; font-size: 11px; border-radius: 4px; padding: 1px 7px; margin-right: 4px; vertical-align: middle; }
+    .tag-overlay { background: #e0f4f7; color: #028090; }
+    .tag-admin { background: #fff0e0; color: #c06000; }
+    .tag-yt { background: #ffe0e0; color: #c00000; }
+    .tag-auth { background: #e8e0ff; color: #5000c0; }
+    .release-body p { font-size: 13px; color: #555; margin-top: 10px; }
+    nav { margin-bottom: 24px; font-size: 13px; }
+    nav a { color: #028090; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>📋 更新履歴</h1>
+  <p>リクエスト管理システムの機能追加・改善の記録です。</p>
+</header>
+<main>
+  <nav><a href="javascript:history.back()">← 戻る</a></nav>
+
+  <div class="release">
+    <div class="release-header">
+      <span class="release-date">2026-12-06</span>
+      <span class="release-title">受付停止バナーの完全カスタマイズ / キャンセルトリガー改善</span>
+    </div>
+    <div class="release-body">
+      <ul class="feature-list">
+        <li class="new"><span class="tag tag-overlay">オーバーレイ</span><strong>受付停止バナーを完全に非表示にする設定を追加</strong>。リクエスト画面設定ツールの「⏸ 受付停止画面」で「受付停止バナーを表示する」チェックをOFFにすると、停止中でも何も表示しない。</li>
+        <li class="new"><span class="tag tag-overlay">オーバーレイ</span><strong>サンクスカードのデザイン選択を追加</strong>。「リクエストカードと同じデザインにする」をONにすると、消化時カードがリクエストカードと同一レイアウトで表示される。設定はリクエスト画面設定ツールの「🎉 サンクス表示」に追加。</li>
+        <li class="improve"><span class="tag tag-yt">YouTube</span><strong>キャンセルトリガーの判定方法を改善</strong>。リクエストトリガーへの先頭一致を最優先で判定し、一致しない場合のみキャンセルトリガーの部分一致を判定するように変更（例：🐰がリクエスト、👏がキャンセルのとき、「🐰 曲名👏」はリクエストとして扱われる）。</li>
+        <li class="improve"><span class="tag tag-admin">管理画面</span><strong>キャンセルトリガー設定時に競合チェックを追加</strong>。キャンセルトリガーがリクエストトリガー文字列を部分的に含む場合、保存時に⚠️ 警告メッセージを表示する。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="release">
+    <div class="release-header">
+      <span class="release-date">2026-12-05</span>
+      <span class="release-title">リクエスト画面設定ツールの大幅拡張 / 受付停止・待受・サンクス画面</span>
+    </div>
+    <div class="release-body">
+      <ul class="feature-list">
+        <li class="new"><span class="tag tag-overlay">オーバーレイ</span><strong>サンクスカード機能を追加</strong>。リクエストを削除（消化）したとき、その場所に「ありがとう」等のメッセージが数秒表示されてフェードアウトする。設定ツールでメッセージ・画像・表示秒数を設定可能。</li>
+        <li class="new"><span class="tag tag-overlay">オーバーレイ</span><strong>リクエストなし時の待受画面カスタマイズを追加</strong>。リクエストが0件のとき専用のメッセージ・画像・枠表示を設定できる（リクエスト画面設定ツールの「📭 リクエストなし時の画面」セクション）。</li>
+        <li class="new"><span class="tag tag-overlay">オーバーレイ</span><strong>受付停止バナーの枠表示切替を追加</strong>。停止バナーを「枠なし・画像のみ」にする設定を追加（画像を設定したときに赤枠を消せる）。</li>
+        <li class="improve"><span class="tag tag-admin">管理画面</span><strong>受付停止ボタンをリクエスト一覧ヘッダーに移動</strong>。操作しやすい位置に統合し、停止中は一覧上部に帯状バナーを表示する（リストはそのまま残る）。</li>
+        <li class="improve"><span class="tag tag-admin">管理画面</span><strong>リクエスト画面設定ツールをサーバーから直接配信に変更</strong>（以前はGitHub Pages経由）。管理画面の「⚙ リクエスト画面設定」リンクからアクセス可能で、ルーム名が自動で引き継がれる。</li>
+        <li class="new"><span class="tag tag-admin">管理画面</span><strong>画像アップロード機能を追加</strong>。行背景画像・停止バナー画像・サンクス画像をサーバーに直接アップロードできる（PNG/JPG/GIF/WebP、最大8MB）。管理画面の各スロットの「📎」ボタンから操作。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="release">
+    <div class="release-header">
+      <span class="release-date">2026-12-04</span>
+      <span class="release-title">リスナーキャンセル機能 / ルームパスワード変更</span>
+    </div>
+    <div class="release-body">
+      <ul class="feature-list">
+        <li class="new"><span class="tag tag-yt">YouTube</span><strong>リスナーキャンセル機能を追加</strong>。配信者が管理画面の「⚙ 設定」でキャンセルトリガー（例：👏）を登録すると、視聴者が自分の最新リクエストをチャットから取り消せる。部分一致判定のため「ありがとうございました👏👏」のように文中に含まれていても有効。</li>
+        <li class="new"><span class="tag tag-auth">認証</span><strong>ルームのパスワード変更機能を追加</strong>。管理画面「⚙ 設定」から現在のパスワードを入力して新しいパスワードへ変更できる。</li>
+        <li class="improve"><span class="tag tag-yt">YouTube</span>著者名から先頭の <code>@</code> を除去してすっきり表示するように改善。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="release">
+    <div class="release-header">
+      <span class="release-date">2026-10-02</span>
+      <span class="release-title">スプレッドシート書き出し強化 / 配信開始時刻の自動取得</span>
+    </div>
+    <div class="release-body">
+      <ul class="feature-list">
+        <li class="improve"><span class="tag tag-admin">管理画面</span><strong>スプレッドシートのアーカイブ列がワンクリックジャンプリンクに</strong>。書き出し後、各行のアーカイブ列をクリックするとアーカイブのその位置が直接開く（=HYPERLINK形式）。</li>
+        <li class="new"><span class="tag tag-yt">YouTube</span><strong>配信開始時刻を自動取得してアーカイブ経過時間のt=0に設定</strong>。「開始」ボタンを押すとwatchページから実際の配信開始時刻を取得し、経過時間の基準点（t=0）を自動で合わせる。ズレるときだけ設定画面で微調整できる。</li>
+        <li class="new"><span class="tag tag-admin">管理画面</span><strong>リクエスト履歴をサーバー再起動後も自動復元</strong>。リクエスト履歴・削除済みスタック・経過時間情報が自動保存され、再起動後も引き継がれる。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="release">
+    <div class="release-header">
+      <span class="release-date">2026-10-01</span>
+      <span class="release-title">経過時間表示 / フォント設定 / オーバーレイライブプレビュー</span>
+    </div>
+    <div class="release-body">
+      <ul class="feature-list">
+        <li class="new"><span class="tag tag-admin">管理画面</span><strong>受信・削除の経過時間表示</strong>。各リクエストに配信開始からの経過時間（▶H:MM:SS）が表示され、クリックでアーカイブのその位置が開く（頭出し機能）。削除済みリクエストには消化時刻も表示。</li>
+        <li class="new"><span class="tag tag-overlay">オーバーレイ</span><strong>フォント設定を追加</strong>。リクエスト画面設定ツールでフォント（メイリオ・游ゴシック等）を一覧から選択できる。</li>
+        <li class="improve"><span class="tag tag-overlay">オーバーレイ</span>設定ツールでリアルタイムのライブプレビューに対応。設定変更が即座にプレビューに反映される。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="release">
+    <div class="release-header">
+      <span class="release-date">2026-09-28</span>
+      <span class="release-title">複数トリガー対応（最大5個）</span>
+    </div>
+    <div class="release-body">
+      <ul class="feature-list">
+        <li class="new"><span class="tag tag-yt">YouTube</span><strong>トリガーを最大5個まで登録可能に</strong>。管理画面「⚙ 設定」で「＋ トリガーを追加」を押して複数登録でき、どれで始まるコメントでもリクエストとして拾える（例：<code>#req</code>・<code>！りく</code>・<code>🎵</code> を同時登録）。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="release">
+    <div class="release-header">
+      <span class="release-date">2026-09-01</span>
+      <span class="release-title">二重検出バグ修正 / 手動リクエスト追加</span>
+    </div>
+    <div class="release-body">
+      <ul class="feature-list">
+        <li class="fix"><span class="tag tag-yt">YouTube</span><strong>リクエストが二重に検出されるバグを修正</strong>。接続の重複起動・masterchatライブラリのactions多重発火を3層防御で根本解決。</li>
+        <li class="new"><span class="tag tag-admin">管理画面</span><strong>手動リクエスト追加機能</strong>。曲名を直接入力してリクエスト一覧に追加できる（視聴者コメント以外の曲も管理可能）。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="release">
+    <div class="release-header">
+      <span class="release-date">2026-08 〜 2026-07</span>
+      <span class="release-title">Oracle Cloud 常時稼働版 / TOTP認証</span>
+    </div>
+    <div class="release-body">
+      <ul class="feature-list">
+        <li class="new"><span class="tag tag-auth">認証</span><strong>TOTP（Google Authenticator等）ログインに対応</strong>。マスター管理ページで2要素認証を設定可能。</li>
+        <li class="new"><strong>Oracle Cloud Always Free VMへのデプロイ対応</strong>。systemdによる常時稼働・自動再起動の設定手順を追加（<code>oracle-cloud</code>ブランチ）。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="release">
+    <div class="release-header">
+      <span class="release-date">2026-06-03</span>
+      <span class="release-title">マルチテナント（複数ルーム）対応 / HTTP-only化</span>
+    </div>
+    <div class="release-body">
+      <ul class="feature-list">
+        <li class="new"><span class="tag tag-admin">管理画面</span><strong>1サーバーで複数ユーザーが独立したルームを持てるマルチテナント構成に対応</strong>。<code>ROOM_&lt;名前&gt;=&lt;パスワード&gt;</code> 環境変数でルームを自動作成。各ルームは独立したリクエスト管理・オーバーレイを持つ。</li>
+        <li class="new"><span class="tag tag-yt">YouTube</span>スーパーチャット対応・YOUTUBE_COOKIE認証でメンバー限定配信に対応。</li>
+        <li class="improve">アーキテクチャをHTTP専用に移行（Discordはオプション）。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="release">
+    <div class="release-header">
+      <span class="release-date">2026-05</span>
+      <span class="release-title">オーバーレイ設定ツール / スプレッドシート書き出し</span>
+    </div>
+    <div class="release-body">
+      <ul class="feature-list">
+        <li class="new"><span class="tag tag-overlay">オーバーレイ</span><strong>オーバーレイ設定ツールを追加</strong>。色・透明度・フォントサイズ・アニメーション・表示件数をプレビューしながら調整でき、URLをコピーしてOBSに貼り付けるだけで反映される。プリセットの保存・呼び出しに対応。</li>
+        <li class="new"><span class="tag tag-admin">管理画面</span><strong>Googleスプレッドシート書き出し機能を追加</strong>。配信後にリクエスト履歴をスプレッドシートへ出力できる（Apps Script連携）。</li>
+        <li class="new"><span class="tag tag-admin">管理画面</span>削除の取り消し・この配信の履歴・前回履歴・メモ機能を追加。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="release">
+    <div class="release-header">
+      <span class="release-date">2026-02</span>
+      <span class="release-title">初期リリース</span>
+    </div>
+    <div class="release-body">
+      <ul class="feature-list">
+        <li class="new">YouTubeライブチャットの監視とリクエスト抽出（@stu43005/masterchat）。</li>
+        <li class="new">OBSブラウザソース向けオーバーレイ表示。</li>
+        <li class="new">Discord bot（スラッシュコマンド）連携。</li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+</body>
+</html>
