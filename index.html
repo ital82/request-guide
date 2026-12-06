@@ -8,53 +8,31 @@
 <style>
   :root { --teal:#028090; --green:#02C39A; }
   * { box-sizing: border-box; }
-  body {
-    font-family: 'Yu Gothic','Meiryo',sans-serif;
-    margin: 0; background: #f0f2f5; color: #2b2b2b; line-height: 1.8;
-  }
-  header.site {
-    background: var(--teal); color: #fff; padding: 28px 20px; text-align: center;
-  }
+  body { font-family: 'Yu Gothic','Meiryo',sans-serif; margin: 0; background: #f0f2f5; color: #2b2b2b; line-height: 1.8; }
+  header.site { background: var(--teal); color: #fff; padding: 28px 20px; text-align: center; }
   header.site h1 { margin: 0; font-size: 24px; }
   header.site p { margin: 8px 0 0; font-size: 14px; opacity: .9; }
   main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
-  h2 {
-    font-size: 20px; color: var(--teal); margin: 36px 0 12px;
-    border-left: 6px solid var(--teal); padding-left: 12px;
-  }
+  h2 { font-size: 20px; color: var(--teal); margin: 36px 0 12px; border-left: 6px solid var(--teal); padding-left: 12px; }
   h3 { font-size: 17px; margin: 22px 0 8px; color: #333; }
-  /* フェーズ見出し（初回/毎回） */
-  .phase {
-    margin: 44px 0 8px; padding: 14px 18px; border-radius: 10px;
-    color: #fff; font-size: 21px; font-weight: bold;
-  }
+  .phase { margin: 44px 0 8px; padding: 14px 18px; border-radius: 10px; color: #fff; font-size: 21px; font-weight: bold; }
   .phase small { display:block; font-size: 13px; font-weight: normal; opacity: .92; margin-top: 4px; }
   .phase.setup { background: var(--teal); }
   .phase.repeat { background: var(--green); }
-  .keybox {
-    margin: 20px 0; padding: 18px 20px; background: #e6fbf4;
-    border: 2px solid var(--green); border-radius: 12px;
-  }
+  .keybox { margin: 20px 0; padding: 18px 20px; background: #e6fbf4; border: 2px solid var(--green); border-radius: 12px; }
   .keybox b { font-size: 18px; color: #019c7b; }
   figure { margin: 16px 0; text-align: center; }
-  figure img {
-    width: 100%; height: auto; max-width: 860px;
-    border: 1px solid #e0e0e0; border-radius: 10px; background: #fff;
-  }
+  figure img { width: 100%; height: auto; max-width: 860px; border: 1px solid #e0e0e0; border-radius: 10px; background: #fff; }
   table { border-collapse: collapse; width: 100%; margin: 12px 0; background: #fff; }
   th, td { border: 1px solid #e0e0e0; padding: 10px 12px; text-align: left; font-size: 15px; }
   th { background: #eef7f8; }
-  code {
-    background: #eef1f3; padding: 2px 6px; border-radius: 4px;
-    font-family: Consolas,'Courier New',monospace; font-size: 14px;
-  }
-  blockquote {
-    margin: 16px 0; padding: 12px 16px; background: #fff8e1;
-    border-left: 5px solid #ffc107; border-radius: 4px; font-size: 15px;
-  }
+  code { background: #eef1f3; padding: 2px 6px; border-radius: 4px; font-family: Consolas,'Courier New',monospace; font-size: 14px; }
+  blockquote { margin: 16px 0; padding: 12px 16px; background: #fff8e1; border-left: 5px solid #ffc107; border-radius: 4px; font-size: 15px; }
   blockquote.note { background: #eef7f8; border-left-color: var(--teal); }
+  blockquote.warn { background: #fff0e0; border-left-color: #e07020; }
   hr { border: none; border-top: 1px solid #e0e0e0; margin: 32px 0; }
   footer { text-align: center; padding: 24px; color: #999; font-size: 13px; }
+  ul li { margin: 5px 0; }
 </style>
 </head>
 <body>
@@ -62,10 +40,8 @@
   <h1>🎵 配信者向け かんたん操作ガイド</h1>
   <p>YouTubeライブのコメントから曲リクエストを集めて、配信画面に表示する</p>
 </header>
-
 <main>
   <p>むずかしい設定は管理者が済ませてあります。</p>
-
   <div class="keybox">
     🟢 <b>いちばん大事なこと：毎回やるのは「▶ 開始」を押すだけです。</b><br>
     ログインやOBSの設定は<strong>最初の1回だけ</strong>。次回からはそのまま使い回せます。「全部やり直し」ではありません。
@@ -73,9 +49,7 @@
 
   <h2>全体の流れ</h2>
   <figure><img src="images/00-flow.svg" alt="全体の流れ：初回だけの準備と、毎回やること"></figure>
-  <blockquote class="note">
-    <strong>サーバーは常時起動しています。</strong> 管理者から渡されたURLをいつでも開いてください。
-  </blockquote>
+  <blockquote class="note"><strong>サーバーは常時起動しています。</strong> 管理者から渡されたURLをいつでも開いてください。</blockquote>
 
   <h2>事前に管理者から受け取るもの</h2>
   <table>
@@ -85,7 +59,6 @@
   </table>
   <p>「alice」の部分があなたの<strong>ルーム名</strong>です（人によって違います）。</p>
 
-  <!-- ===== 初回だけ ===== -->
   <div class="phase setup">🔧 【初回だけ】最初の準備<small>1回やれば、次回から使い回せます。「全部やり直し」ではありません。</small></div>
 
   <h3>A. ログインする（次回から自動）</h3>
@@ -93,23 +66,26 @@
   <figure><img src="images/01-login.svg" alt="ログイン画面"></figure>
   <ul>
     <li>右上が「✅ 認証済み」になればOK。</li>
-    <li><strong>同じ端末・同じブラウザなら、次回からは自動でログイン状態</strong>になります。</li>
+    <li><strong>同じ端末・同じブラウザなら、次回からは自動でログイン状態</strong>になります（毎回入力する必要はありません）。</li>
     <li>ページはブックマークしておくと便利です。</li>
   </ul>
 
-  <h3>B. 合言葉（プレフィックス）を決める</h3>
-  <p>「⚙ 設定」で、視聴者がリクエストに<strong>先頭につける合言葉</strong>を決めて「保存」します。</p>
+  <h3>B. 合言葉（トリガー）を決める</h3>
+  <p>「⚙ 設定」で、視聴者がリクエストに<strong>先頭につける合言葉（トリガー）</strong>を決めて「保存」します。</p>
   <figure><img src="images/07-prefix.svg" alt="合言葉（プレフィックス）の設定"></figure>
   <ul>
     <li>例：合言葉を <code>#req</code> にすると、視聴者は <code>#req ヨルシカ - 花に亡霊</code> のようにコメントすればリクエストになります。</li>
     <li>合言葉が付いていないコメントは無視されます（普通の雑談はリクエストになりません）。</li>
-    <li><strong>一度保存すれば設定は残ります。</strong> 毎回決め直す必要はありません。</li>
+    <li><strong>トリガーは最大5個まで登録できます。</strong>「＋ トリガーを追加」で欄を増やし、<code>#req</code>・<code>！りく</code>・<code>🎵</code> のように複数設定すると、<strong>どれで始まるコメントでも</strong>拾えます（✕で欄を削除）。</li>
+    <li>（任意）「<strong>スーパーチャットのみ受け付ける</strong>」をオンにすると、通常コメントは無視してスパチャのリクエストだけを拾います。</li>
+    <li>（任意）「<strong>リスナーキャンセルトリガー</strong>」を設定すると、視聴者が自分の最新リクエストをチャットから取り消せます。たとえば <code>👏</code> を設定すると、視聴者が「ありがとうございました👏👏」等とコメントしたとき、その人の直近リクエストが一覧から取り消されます（部分一致のため文中に含まれていれば有効）。リクエストトリガーと同じ文字にはできません。</li>
+    <li><strong>一度保存すれば設定は残ります。</strong>毎回決め直す必要はありません。</li>
   </ul>
 
   <h3>C. OBSに表示を一度だけ登録する</h3>
-  <p><strong>C-1. 表示用URLをコピー</strong> ―「🔗 リンク」の「📋 オーバーレイURLをコピー」を押します。</p>
+  <p><strong>C-1. 表示用URLをコピー</strong> ― 「🔗 リンク」の「📋 オーバーレイURLをコピー」を押します。</p>
   <figure><img src="images/03-link.svg" alt="リンク（URLコピー）"></figure>
-  <p><strong>C-2. OBSにブラウザソースとして追加</strong> ― OBSで「ソース」→「＋」→「ブラウザ」を選び、コピーしたURLを貼り付けます。</p>
+  <p><strong>C-2. OBSにブラウザソースとして追加</strong> ― OBSで「ソース」→「＋」→「<strong>ブラウザ</strong>」を選び、コピーしたURLを貼り付けます。</p>
   <figure><img src="images/04-obs.svg" alt="OBSブラウザソース追加"></figure>
   <table>
     <tr><th>項目</th><th>設定</th></tr>
@@ -117,21 +93,26 @@
     <tr><td>幅</td><td>1920</td></tr>
     <tr><td>高さ</td><td>1080</td></tr>
   </table>
-  <p><strong>一度OBSに登録すれば、その設定はOBSに保存されます。</strong> 次回の配信で貼り直す必要はありません。</p>
+  <p><strong>一度OBSに登録すれば、その設定はOBSに保存されます。</strong>次回の配信で貼り直す必要はありません。</p>
 
-  <h3>（任意）見た目を変えたいとき — オーバーレイ設定ツール</h3>
+  <h3>（任意）見た目を変えたいとき — リクエスト画面設定ツール</h3>
   <p>色・文字サイズ・表示件数・出現アニメーションなどを自分好みにしたいときだけ使います。<strong>変えなくても使えます。</strong></p>
   <figure><img src="images/06-overlay-tool.svg" alt="オーバーレイ設定ツール"></figure>
   <ul>
-    <li><strong>左：設定パネル ／ 右：プレビュー</strong>。左を変えると右にすぐ反映されます。</li>
-    <li><strong>💾 設定管理（プリセット）</strong>：『コンパクト2件表示』『標準5件表示』などを選ぶだけでも整います。</li>
+    <li><strong>左：設定パネル ／ 右：プレビュー</strong>。左を変えると右に<strong>即座にそのまま反映</strong>されます（本番と同じ描画エンジンのライブプレビュー）。</li>
+    <li><strong>💾 設定管理（プリセット）</strong>：プリセットを選ぶだけでも整います。</li>
     <li><strong>📐 表示エリア設定</strong>：表示<strong>件数の上限</strong>、幅・高さ・余白。</li>
-    <li><strong>🎨 カスタマイズ</strong>：色・透明度、文字サイズ、出現アニメーション、投稿者名／時刻の表示ON/OFF。</li>
+    <li><strong>🎨 カスタマイズ</strong>：色・透明度、文字サイズ、<strong>フォント</strong>、出現アニメーション、投稿者名／時刻の表示ON/OFF。
+      <ul><li>※ <strong>OBSを動かすPCに入っているフォント</strong>だけが反映されます。</li></ul>
+    </li>
+    <li><strong>⏸ 受付停止画面</strong>：停止中に表示するバナーの画像・メッセージ・枠の表示/非表示を設定できます。</li>
+    <li><strong>📭 リクエストなし時の画面</strong>：リクエストが0件のときの専用の画像・メッセージを設定できます。</li>
+    <li><strong>🎉 サンクス表示</strong>：リクエスト消化（削除）時にアニメーションカードで感謝メッセージを表示できます。</li>
   </ul>
   <p>決めたら「<strong>📋 URLをコピー</strong>」を押し、そのURLを <strong>C-2 でOBSに貼ります</strong>。</p>
-  <blockquote>⚠️ 見た目をカスタムしたときは、C-1の「📋 オーバーレイURLをコピー」ではなく、<strong>設定ツールの「📋 URLをコピー」のURL</strong>をOBSに使ってください。<br>💡「現在の設定を保存」で名前を付けて保存でき、次回呼び出せます（このブラウザに保存・全ルーム共通）。配信に重ねるなら「全体背景の透明度」は <strong>0</strong> が基本です。</blockquote>
+  <blockquote class="warn">⚠️ 見た目をカスタムしたときは、C-1の「📋 オーバーレイURLをコピー」ではなく、<strong>設定ツールの「📋 URLをコピー」のURL</strong>をOBSに使ってください。</blockquote>
+  <blockquote class="note">💡「現在の設定を保存」で名前を付けて保存でき、次回呼び出せます（このブラウザに保存・全ルーム共通）。配信に重ねるなら「全体背景の透明度」は <strong>0</strong> が基本です。</blockquote>
 
-  <!-- ===== 毎回 ===== -->
   <div class="phase repeat">🔁 【毎回】配信のたびにやること<small>準備が済んでいれば、毎回やるのはこれだけ。</small></div>
 
   <h3>1. 管理ページを開いて「▶ 開始」を押す</h3>
@@ -148,7 +129,7 @@
   <blockquote class="note">
     <strong>📱 スマホ・タブレットで使えますか？ → 使えます</strong>
     <ul>
-      <li>管理ページはスマホ・タブレットに対応しています（ホーム画面に追加してアプリのように開けます）。配信用PCとは別に、手元のスマホで曲を管理する使い方でOKです。</li>
+      <li>管理ページはスマホ・タブレットに対応しています（ホーム画面に追加してアプリのように開けます）。</li>
       <li>サーバーは常時稼働しているため、スマホの画面を閉じても監視は継続されます。</li>
     </ul>
   </blockquote>
@@ -157,8 +138,12 @@
   <ul>
     <li>一覧は<strong>古い順（待ち行列）</strong>に並びます。新しいリクエストが来ても、表示中のものが消えることはありません。</li>
     <li>歌い終わった曲は管理ページで「<strong>✕（削除）</strong>」→ 次の曲が繰り上がります。「<strong>🗑 全クリア</strong>」でまとめて消去も可能。</li>
+    <li>「<strong>⏸ 受付停止</strong>」ボタンでリクエストの受付を一時停止できます（オーバーレイに停止バナーを表示）。</li>
+    <li><strong>➕ 手動で追加</strong>：視聴者コメント以外の曲を、曲名を打って自分で追加できます（リクエスト者名は任意）。</li>
     <li><strong>↩ 削除を取り消す</strong>：誤って消してしまっても、このボタンで直近の削除を1件ずつ戻せます。</li>
-    <li><strong>🕘 この配信の履歴</strong>：その配信で受け取った全リクエスト（削除済みも含む）を一覧でき、「復元」で表示に戻せます。</li>
+    <li><strong>🕘 この配信の履歴</strong>：その配信で受け取った全リクエスト（削除済みも含む）を一覧でき、「<strong>復元</strong>」で表示に戻せます。各行には受信した時刻と、削除した曲には削除した時刻が出ます。</li>
+    <li><strong>⏮ 前回の履歴</strong>：直前の配信で受け取ったリクエストを見返せます（直近1回分だけ保持。新しく監視を開始すると、今回分がここへ移ります）。</li>
+    <li><strong>▶ / 🗑▶ 経過時間（アーカイブ用）</strong>：履歴の各行の時間をクリックすると、配信アーカイブのその位置が開きます。配信後に「どこで歌ったか」をワンクリックで頭出しできます。</li>
     <li><strong>メモ</strong>：各リクエストの入力欄に自分用のメモ（キー・順番など）を書けます。<strong>配信画面（オーバーレイ）には表示されません。</strong></li>
   </ul>
 
@@ -167,7 +152,7 @@
     <li>特に操作は不要です。閉じてOK。</li>
     <li>きちんと止めたい場合は管理ページで「<strong>■ 停止</strong>」。</li>
     <li>次回の配信では、また <strong>1.</strong> の「開始」を押すだけです。</li>
-    <li><strong>📊 履歴をスプレッドシートに残したい場合</strong>：管理ページの「スプレッドシート連携」で「<strong>📤 スプレッドシートに書き出す</strong>」を押すと、その回の全リクエスト（メモ含む）をGoogleスプレッドシートに保存できます。押すたびに新しいシート（タブ）が作られるので、回ごとの履歴が分かれて残ります。履歴はサーバー再起動で消えるので、残したい回は配信後に書き出しておくのがおすすめです。</li>
+    <li><strong>📊 履歴をスプレッドシートに残したい場合</strong>：管理ページの「スプレッドシート連携」で「<strong>📤 スプレッドシートに書き出す</strong>」を押すと、その回の全リクエスト（メモ・削除時刻含む）をGoogleスプレッドシートに保存できます（初回のみ書き出し先IDを登録。設定手順は管理者にご確認ください）。<strong>押すたびに日付入りの新しいシート（タブ）が作られる</strong>ので、回ごとに整理されて残ります。</li>
   </ul>
 
   <h2>困ったとき</h2>
@@ -178,11 +163,9 @@
     <tr><td>配信画面の表示が古い／反映されない</td><td>OBSでソースを右クリック →「現在のページのキャッシュを更新」。</td></tr>
     <tr><td>配信中に急に止まった気がする</td><td>ページの「📋 サーバーログ」を開いて「🔄 ログを更新」。わからなければ画面のログを管理者に共有してください。</td></tr>
   </table>
-
   <hr>
   <p>それでも解決しないときは、管理者に連絡してください。</p>
 </main>
-
 <footer>リクエスト管理システム — 配信者向けガイド</footer>
 </body>
 </html>
